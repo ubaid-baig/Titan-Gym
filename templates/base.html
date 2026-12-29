@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Titan Gym — stronger, fitter, healthier.">
+  <title>{% block title %}Titan Gym{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Titan Gym home">
+      <span class="brand-mark">✣</span><span>TITAN<br>GYM</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="{{ 'active' if page == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+      <a class="{{ 'active' if page == 'about' else '' }}" href="{{ url_for('about') }}">About</a>
+      <a class="{{ 'active' if page == 'membership' else '' }}" href="{{ url_for('membership') }}">Membership</a>
+      <a class="{{ 'active' if page == 'contact' else '' }}" href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+    <a class="button button-small" href="{{ url_for('membership') }}">Join Now</a>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="site-footer">
+    <span>© 2025 Titan Gym. All Rights Reserved.</span>
+    <div class="social-links" aria-label="Social links"><span>f</span><span>◎</span><span>▶</span><span>in</span></div>
+  </footer>
+</body>
+</html>

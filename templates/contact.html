@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Contact Titan Gym{% endblock %}
+{% block content %}
+<main class="contact-main">
+  <section class="contact-layout">
+    <div class="contact-info">
+      <p class="eyebrow">CONTACT US</p>
+      <h1>Get in <span>Touch</span></h1>
+      <p class="contact-intro">Have any questions? We're here to help!<br>Reach out to us anytime.</p>
+      <div class="contact-detail"><span>☎</span> +92 300 123 4567</div>
+      <div class="contact-detail"><span>✉</span> info@titangym.com</div>
+      <div class="contact-detail"><span>●</span> 123 Fitness Street,<br>&nbsp;&nbsp;&nbsp;&nbsp; Karachi, Pakistan</div>
+      <div class="social-circles"><span>f</span><span>◎</span><span>▶</span><span>in</span></div>
+    </div>
+    <form class="contact-form" method="POST" action="{{ url_for('contact') }}">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      <label class="sr-only" for="name">Your Name</label>
+      <input id="name" name="name" type="text" placeholder="Your Name" required>
+      <label class="sr-only" for="email">Your Email</label>
+      <input id="email" name="email" type="email" placeholder="Your Email" required>
+      <label class="sr-only" for="message">Your Message</label>
+      <textarea id="message" name="message" placeholder="Your Message" required></textarea>
+      <button class="button" type="submit">Send Message <span>→</span></button>
+    </form>
+  </section>
+</main>
+{% endblock %}

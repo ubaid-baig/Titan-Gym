@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Membership Plans | Titan Gym{% endblock %}
+{% block content %}
+<main class="membership-main">
+  <section class="membership-heading">
+    <p class="eyebrow">MEMBERSHIP PLANS</p>
+    <h1>Choose Your <span>Plan</span></h1>
+    <p>Find the perfect membership plan that fits your fitness goals.</p>
+  </section>
+  <section class="plans-grid">
+    <article class="plan-card">
+      <div class="plan-icon">⚒</div><h2>Basic</h2><p>Start your fitness journey</p>
+      <div class="price">$29 <small>/month</small></div>
+      <ul><li>Gym Access</li><li>Basic Equipment</li><li>Locker Room Access</li></ul>
+      <a class="button button-outline" href="{{ url_for('contact') }}">Get Started</a>
+    </article>
+    <article class="plan-card popular">
+      <span class="popular-label">Most Popular</span>
+      <div class="plan-icon">♛</div><h2>Standard</h2><p>Train with more benefits</p>
+      <div class="price">$49 <small>/month</small></div>
+      <ul><li>Gym Access</li><li>Group Classes</li><li>Personal Training (1 Session)</li><li>Locker Room Access</li></ul>
+      <a class="button" href="{{ url_for('contact') }}">Get Started</a>
+    </article>
+    <article class="plan-card">
+      <div class="plan-icon">♢</div><h2>Premium</h2><p>The complete fitness experience</p>
+      <div class="price">$79 <small>/month</small></div>
+      <ul><li>All Standard Benefits</li><li>Unlimited Group Classes</li><li>Personal Training (4 Sessions)</li><li>Spa &amp; Recovery Access</li></ul>
+      <a class="button button-outline" href="{{ url_for('contact') }}">Get Started</a>
+    </article>
+  </section>
+</main>
+{% endblock %}
